@@ -1,37 +1,30 @@
-import { useGetBreeds } from "@/queries/Dogs";
+import { useDogs } from "../hooks/useDogs";
 
-export default function Dogs() {
-  const { data, isLoading, error } = useGetBreeds();
+export default function DogsTable() {
+  const { data, isLoading, error } = useDogs();
 
-  const breeds = data?.slice(0, 5);
+  if (isLoading) return <p className="text-center mt-10">Loading...</p>;
+  if (error) return <p className="text-center mt-10 text-red-500">Error loading breeds</p>;
 
-  if (isLoading) {
-    return <p className="text-center mt-10 text-slate-500">Loading breeds...</p>;
-  }
-
-  if (error) {
-    return <p className="text-center mt-10 text-red-500">Error loading breeds</p>;
-  }
-
-  if (!breeds?.length) return null;
+  const breeds = data?.slice(0, 5) ?? [];
 
   return (
-    <div className="max-w-4xl mx-auto mt-10 p-4 bg-white shadow-lg rounded-md">
+    <div className="max-w-4xl mx-auto mt-10 p-4 bg-white shadow-md rounded-md">
       <h2 className="text-xl font-semibold mb-4 text-center">Dog Breeds</h2>
 
       <table className="w-full border-collapse">
         <thead>
           <tr className="bg-slate-100 text-left">
             <th className="p-2 border">Name</th>
-            <th className="p-2 border">Life (years)</th>
-            <th className="p-2 border">Male Weight (kg)</th>
-            <th className="p-2 border">Female Weight (kg)</th>
+            <th className="p-2 border">Life</th>
+            <th className="p-2 border">Male Weight</th>
+            <th className="p-2 border">Female Weight</th>
             <th className="p-2 border">Hypoallergenic</th>
           </tr>
         </thead>
         <tbody>
           {breeds.map((breed) => (
-            <tr key={breed.id} className="hover:bg-slate-50">
+            <tr key={breed.id}>
               <td className="p-2 border font-medium">{breed.attributes.name}</td>
               <td className="p-2 border">
                 {breed.attributes.life.min} - {breed.attributes.life.max}
